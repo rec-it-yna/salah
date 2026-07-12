@@ -2,16 +2,11 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLang } from "@/lib/LanguageContext";
 
 interface Props {
   unavailable: string[];
 }
-
-const MONTHS_FR = [
-  "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
-  "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre",
-];
-const DAYS_FR = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
 function getDaysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate();
@@ -23,6 +18,7 @@ function getFirstDayOfMonth(year: number, month: number) {
 }
 
 export default function AvailabilityCalendar({ unavailable }: Props) {
+  const { t } = useLang();
   const today = new Date();
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
@@ -54,7 +50,7 @@ export default function AvailabilityCalendar({ unavailable }: Props) {
           <ChevronLeft size={18} />
         </button>
         <span className="font-['Playfair_Display'] text-lg">
-          {MONTHS_FR[month]} {year}
+          {t.calendar.months[month]} {year}
         </span>
         <button onClick={next} className="p-1 hover:text-[#6b7c4e] transition-colors">
           <ChevronRight size={18} />
@@ -63,7 +59,7 @@ export default function AvailabilityCalendar({ unavailable }: Props) {
 
       {/* Days header */}
       <div className="grid grid-cols-7 mb-2">
-        {DAYS_FR.map(d => (
+        {t.calendar.days.map(d => (
           <div key={d} className="text-center text-xs text-[#8c7b6b] py-1 font-medium">
             {d}
           </div>
@@ -82,7 +78,7 @@ export default function AvailabilityCalendar({ unavailable }: Props) {
           return (
             <div
               key={i}
-              className={`text-center text-sm py-2 text-center rounded-sm
+              className={`text-center text-sm py-2 rounded-sm
                 ${isPast ? "text-gray-300 cursor-not-allowed" : ""}
                 ${isUnavailable && !isPast ? "bg-red-50 text-red-400 line-through cursor-not-allowed" : ""}
                 ${!isUnavailable && !isPast ? "hover:bg-[#f5efe6] cursor-pointer text-[#2c2416]" : ""}
@@ -99,11 +95,11 @@ export default function AvailabilityCalendar({ unavailable }: Props) {
       <div className="flex items-center gap-5 mt-5 text-xs text-[#8c7b6b]">
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 bg-white border border-[#e5e7eb] rounded-sm" />
-          <span>Disponible</span>
+          <span>{t.calendar.available}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-3 h-3 bg-red-50 border border-red-200 rounded-sm" />
-          <span>Indisponible</span>
+          <span>{t.calendar.unavailable}</span>
         </div>
       </div>
     </div>
