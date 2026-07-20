@@ -3,7 +3,7 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { suites } from "@/data/suites";
+import { appartements } from "@/data/appartements";
 import availability from "@/data/availability.json";
 import AvailabilityCalendar from "@/components/AvailabilityCalendar";
 import { MessageCircle, Mail, Phone } from "lucide-react";
@@ -14,16 +14,16 @@ const availData = availability as AvailabilityData;
 
 function ReservationContent() {
   const searchParams = useSearchParams();
-  const preSelected = searchParams.get("suite") || suites[0].id;
-  const [selectedSuite, setSelectedSuite] = useState(preSelected);
+  const preSelected = searchParams.get("appt") || appartements[0].id;
+  const [selectedAppt, setSelectedAppt] = useState(preSelected);
   const { t } = useLang();
   const r = t.reservation;
 
-  const suite = suites.find((s) => s.id === selectedSuite) || suites[0];
-  const data = availData[selectedSuite] || { price: "Sur demande", unavailable: [] };
+  const appt = appartements.find((a) => a.id === selectedAppt) || appartements[0];
+  const data = availData[selectedAppt] || { price: "Sur demande", unavailable: [] };
 
   const whatsappMsg = encodeURIComponent(
-    `${r.whatsappMessage} ${suite.name} ${r.whatsappMessage2}`
+    `${r.whatsappMessage} ${appt.name} ${r.whatsappMessage2}`
   );
 
   return (
@@ -36,38 +36,41 @@ function ReservationContent() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 items-start">
-        {/* Left: Suite selector */}
+        {/* Left: Apartment selector */}
         <div>
           <h2 className="font-['Playfair_Display'] text-2xl mb-4">{r.chooseSuite}</h2>
           <div className="space-y-3 mb-8">
-            {suites.map((s) => {
-              const d = availData[s.id];
+            {appartements.map((a) => {
+              const d = availData[a.id];
               return (
                 <button
-                  key={s.id}
-                  onClick={() => setSelectedSuite(s.id)}
+                  key={a.id}
+                  onClick={() => setSelectedAppt(a.id)}
                   className={`w-full text-left p-4 border transition-all ${
-                    selectedSuite === s.id
+                    selectedAppt === a.id
                       ? "border-[#6b7c4e] bg-[#6b7c4e]/5"
                       : "border-gray-200 hover:border-[#6b7c4e]/50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-['Playfair_Display'] text-base">{s.name}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-['Playfair_Display'] text-base">{a.name}</span>
+                      <span className="text-xs bg-[#c9935a] text-white px-2 py-0.5">{a.type}</span>
+                    </div>
                     <span className="text-[#c9935a] text-sm font-medium">{d?.price || "Sur demande"}</span>
                   </div>
-                  <p className="text-xs text-[#8c7b6b] mt-1 italic">{s.subtitle}</p>
+                  <p className="text-xs text-[#8c7b6b] mt-1 italic">{a.subtitle}</p>
                 </button>
               );
             })}
           </div>
 
           <div className="bg-[#faf7f2] p-6">
-            <h3 className="font-['Playfair_Display'] text-xl mb-2">{suite.name}</h3>
-            <p className="text-[#c9935a] text-xs italic mb-3">{suite.subtitle}</p>
-            <p className="text-[#8c7b6b] text-sm leading-relaxed mb-4">{suite.description}</p>
+            <h3 className="font-['Playfair_Display'] text-xl mb-2">{appt.name}</h3>
+            <p className="text-[#c9935a] text-xs italic mb-3">{appt.subtitle}</p>
+            <p className="text-[#8c7b6b] text-sm leading-relaxed mb-4">{appt.description}</p>
             <p className="text-xs text-[#6b7c4e] mb-4">
-              <span className="font-medium">{r.idealFor} </span>{suite.ideal}
+              <span className="font-medium">{r.idealFor} </span>{appt.ideal}
             </p>
             <div className="flex items-center justify-between border-t border-[#e8ddd0] pt-4">
               <span className="text-sm text-[#8c7b6b]">{r.tarif}</span>
@@ -95,7 +98,7 @@ function ReservationContent() {
                 {r.whatsappBtn}
               </a>
               <a
-                href={`mailto:contact@domainedesgrottes.tn?subject=Réservation ${suite.name}`}
+                href={`mailto:contact@domainedesgrottes.tn?subject=Réservation ${appt.name}`}
                 className="flex items-center gap-3 border border-white/30 text-white px-5 py-3 text-sm hover:bg-white/10 transition-colors"
               >
                 <Mail size={18} />

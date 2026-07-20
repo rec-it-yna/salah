@@ -9,7 +9,7 @@ export default function Footer() {
 
   const navLinks = [
     [t.footer.links.domaine, "/domaine"],
-    [t.footer.links.suites, "/suites"],
+    [t.footer.links.appartements, "/appartements"],
     [t.footer.links.experiences, "/experiences"],
     [t.footer.links.bienEtre, "/bien-etre"],
     [t.footer.links.restauration, "/restauration"],

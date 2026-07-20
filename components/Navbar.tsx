@@ -20,7 +20,7 @@ export default function Navbar() {
   const links = [
     { href: "/", label: t.nav.home },
     { href: "/domaine", label: t.nav.domaine },
-    { href: "/suites", label: t.nav.suites },
+    { href: "/appartements", label: t.nav.appartements },
     { href: "/experiences", label: t.nav.experiences },
     { href: "/bien-etre", label: t.nav.bienEtre },
     { href: "/restauration", label: t.nav.restauration },
@@ -46,7 +46,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-6">
+        <ul className="hidden lg:flex items-center gap-5">
           {links.map((l) => (
             <li key={l.href}>
               <Link
@@ -67,20 +67,15 @@ export default function Navbar() {
           </li>
         </ul>
 
-        {/* Mobile: lang + toggle */}
+        {/* Mobile */}
         <div className="lg:hidden flex items-center gap-3">
           <LanguageSwitcher />
-          <button
-            className="text-white p-1"
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-          >
+          <button className="text-white p-1" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
         <div className="lg:hidden bg-[#2c2416] border-t border-white/10">
           <ul className="flex flex-col py-4">
@@ -96,11 +91,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="px-6 pt-3 pb-2">
-              <Link
-                href="/reservation"
-                className="btn-primary text-xs py-2.5 px-5 inline-block"
-                onClick={() => setOpen(false)}
-              >
+              <Link href="/reservation" className="btn-primary text-xs py-2.5 px-5 inline-block" onClick={() => setOpen(false)}>
                 {t.nav.reserver}
               </Link>
             </li>

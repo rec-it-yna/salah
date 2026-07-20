@@ -7,7 +7,7 @@ import { LanguageProvider } from "@/lib/LanguageContext";
 export const metadata: Metadata = {
   title: "Domaine des Grottes – Maison d'hôtes troglodyte à Latrach, Hammamet",
   description:
-    "Séjour nature authentique dans des suites troglodytes en Tunisie. Hébergement de charme avec piscine en oliveraie à Latrach, Hammamet.",
+    "Séjour nature authentique dans des appartements de charme en Tunisie. Hébergement avec piscine en oliveraie à Latrach, Hammamet.",
   keywords:
     "maison d'hôtes troglodyte Tunisie, séjour nature authentique, hébergement charme Latrach, domaine piscine oliveraie, expérience unique dans des grottes",
   openGraph: {

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { suites } from "@/data/suites";
-import SuiteCard from "@/components/SuiteCard";
+import Image from "next/image";
+import { appartements } from "@/data/appartements";
+import AppartementCard from "@/components/AppartementCard";
 import { Mountain, Bike, Bird, Flower2, Sunset, Waves } from "lucide-react";
 import { useLang } from "@/lib/LanguageContext";
 
@@ -23,23 +24,37 @@ export default function HomePage() {
     <>
       {/* ── HERO ── */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div className="img-placeholder absolute inset-0" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#2c2416]/60 via-[#2c2416]/40 to-[#2c2416]/70" />
+        {/* Image principale jour */}
+        <div className="absolute inset-0">
+          <Image
+            src="/images/hero/hero-main.jpg"
+            alt="Domaine des Grottes - Maison d'hôtes Latrach"
+            fill
+            priority
+            className="object-cover"
+            onError={() => {}}
+          />
+          {/* Fallback si image absente */}
+          <div className="img-placeholder absolute inset-0 -z-10" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#2c2416]/50 via-[#2c2416]/30 to-[#2c2416]/65" />
+
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
-          <p className="text-[#c9935a] text-xs tracking-[0.35em] uppercase mb-6 font-light">
+          <p className="text-[#c9935a] text-xs tracking-[0.35em] uppercase mb-6 font-light drop-shadow">
             {h.heroTag}
           </p>
-          <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl font-light leading-tight mb-6">
+          <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl font-light leading-tight mb-6 drop-shadow-lg">
             {h.heroTitle}<br />
             <em>{h.heroTitleItalic}</em>
           </h1>
           <div className="divider" />
-          <p className="text-white/80 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-white/85 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow">
             {h.heroText}
           </p>
-          <Link href="/reservation" className="btn-primary">{h.heroCta}</Link>
+          <Link href="/domaine" className="btn-primary">{h.heroCta}</Link>
         </div>
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50">
+
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/60">
           <span className="text-xs tracking-widest uppercase">{h.heroScroll}</span>
           <div className="w-px h-10 bg-white/30" />
         </div>
@@ -56,9 +71,16 @@ export default function HomePage() {
             <p className="text-[#8c7b6b] leading-relaxed mb-8">{h.domaineText2}</p>
             <Link href="/domaine" className="btn-outline">{h.domaineCta}</Link>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="img-placeholder aspect-[3/4] rounded-sm" />
-            <div className="img-placeholder aspect-[3/4] rounded-sm mt-8" />
+          {/* Image coucher de soleil */}
+          <div className="relative aspect-[4/3] rounded-sm overflow-hidden shadow-lg">
+            <Image
+              src="/images/hero/hero-sunset.jpg"
+              alt="Coucher de soleil sur le Domaine des Grottes"
+              fill
+              className="object-cover"
+              onError={() => {}}
+            />
+            <div className="img-placeholder absolute inset-0 -z-10" />
           </div>
         </div>
       </section>
@@ -68,7 +90,7 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
           {[
             ["5", h.stat1],
-            ["6", h.stat2],
+            ["3", h.stat2],
             ["1", h.stat3],
             ["∞", h.stat4],
           ].map(([num, label]) => (
@@ -80,7 +102,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── SUITES ── */}
+      {/* ── APPARTEMENTS ── */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-14">
@@ -89,13 +111,13 @@ export default function HomePage() {
             <div className="divider" />
             <p className="text-[#8c7b6b] max-w-xl mx-auto">{h.suitesText}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {suites.map((suite) => (
-              <SuiteCard key={suite.id} suite={suite} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {appartements.map((appt) => (
+              <AppartementCard key={appt.id} appt={appt} />
             ))}
           </div>
           <div className="text-center mt-12">
-            <Link href="/suites" className="btn-outline">{h.suitesCta}</Link>
+            <Link href="/appartements" className="btn-outline">{h.suitesCta}</Link>
           </div>
         </div>
       </section>
@@ -154,16 +176,25 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── CTA FINAL ── */}
-      <section className="relative py-32 text-center overflow-hidden">
-        <div className="img-placeholder absolute inset-0" />
-        <div className="absolute inset-0 bg-[#2c2416]/75" />
-        <div className="relative z-10 text-white max-w-2xl mx-auto px-6">
+      {/* ── CTA FINAL avec image coucher de soleil ── */}
+      <section className="relative py-36 text-center overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/hero/hero-sunset.jpg"
+            alt="Coucher de soleil Latrach"
+            fill
+            className="object-cover"
+            onError={() => {}}
+          />
+          <div className="img-placeholder absolute inset-0 -z-10" />
+        </div>
+        <div className="absolute inset-0 bg-[#2c2416]/70" />
+        <div className="relative z-10 text-white max-w-3xl mx-auto px-6">
           <h2 className="font-['Playfair_Display'] text-4xl md:text-5xl font-light mb-4">
             {h.ctaTitle}<br /><em>{h.ctaTitleItalic}</em>
           </h2>
           <div className="divider" />
-          <p className="text-white/75 mb-10">{h.ctaText}</p>
+          <p className="text-white/75 mb-10 text-lg">{h.ctaText}</p>
           <Link href="/reservation" className="btn-primary">{h.ctaBtn}</Link>
         </div>
       </section>
