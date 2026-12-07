@@ -23,11 +23,32 @@ export default function AppartementsPage() {
         </div>
       </section>
 
-      {/* Intro */}
+      {/* Concept Banner */}
+      <section className="bg-[#2c2416] py-8">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <p className="font-['Playfair_Display'] text-xl md:text-2xl text-[#c9935a] italic">{a.conceptBanner}</p>
+        </div>
+      </section>
+
+      {/* Intro + 4 pillars */}
       <section className="py-16 bg-[#faf7f2]">
-        <div className="max-w-3xl mx-auto px-6 text-center">
+        <div className="max-w-3xl mx-auto px-6 text-center mb-12">
           <div className="divider" />
           <p className="text-[#8c7b6b] text-lg leading-relaxed">{a.introText}</p>
+        </div>
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { title: a.pillar1Title, text: a.pillar1Text, icon: "🚪" },
+            { title: a.pillar2Title, text: a.pillar2Text, icon: "🍳" },
+            { title: a.pillar3Title, text: a.pillar3Text, icon: "🏊" },
+            { title: a.pillar4Title, text: a.pillar4Text, icon: "🤝" },
+          ].map(({ title, text, icon }) => (
+            <div key={title} className="bg-white p-6 text-center shadow-sm border-t-2 border-[#c9935a]">
+              <div className="text-3xl mb-3">{icon}</div>
+              <h4 className="font-['Playfair_Display'] text-base text-[#2c2416] mb-2">{title}</h4>
+              <p className="text-xs text-[#8c7b6b] leading-relaxed">{text}</p>
+            </div>
+          ))}
         </div>
       </section>
 

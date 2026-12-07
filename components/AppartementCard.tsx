@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import type { Appartement } from "@/data/appartements";
 import { useLang } from "@/lib/LanguageContext";
 
@@ -20,20 +19,27 @@ export default function AppartementCard({ appt, showFull = false }: Props) {
         <div className="img-placeholder w-full h-full absolute inset-0 flex items-center justify-center">
           <span className="text-sm opacity-50 italic">{appt.name}</span>
         </div>
-        {/* Type badge */}
-        <div className="absolute top-4 right-4 bg-[#c9935a] text-white text-xs px-3 py-1 font-medium tracking-wide z-10">
-          {appt.type}
+        {/* Badges */}
+        <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
+          <span className="bg-[#c9935a] text-white text-xs px-3 py-1 font-medium tracking-wide">
+            {appt.type}
+          </span>
+          <span className="bg-[#6b7c4e] text-white text-xs px-3 py-1 font-medium tracking-wide">
+            👥 {appt.capacity} {t.appartements.personsLabel}
+          </span>
+        </div>
+        <div className="absolute top-4 right-4 z-10">
+          <span className="bg-white/90 text-[#2c2416] text-xs px-2 py-1 font-medium">
+            {t.appartements.privateEntry}
+          </span>
         </div>
         <div className="absolute inset-0 bg-[#2c2416]/0 group-hover:bg-[#2c2416]/10 transition-colors duration-300" />
       </div>
 
       {/* Content */}
       <div className="p-6">
-        <div className="flex items-start justify-between mb-1">
+        <div className="mb-1">
           <h3 className="font-['Playfair_Display'] text-2xl text-[#2c2416]">{appt.name}</h3>
-          <span className="text-xs text-[#6b7c4e] border border-[#6b7c4e] px-2 py-0.5 ml-2 shrink-0 mt-1">
-            {t.appartements.typeLabel} {appt.type}
-          </span>
         </div>
         <p className="text-[#c9935a] text-xs italic mb-3">{appt.subtitle}</p>
 

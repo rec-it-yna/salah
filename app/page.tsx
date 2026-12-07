@@ -60,6 +60,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── CONCEPT ── */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-[#c9935a] text-xs tracking-[0.25em] uppercase mb-4">{h.conceptTag}</p>
+            <h2 className="section-title" style={{ whiteSpace: "pre-line" }}>{h.conceptTitle}</h2>
+            <div className="divider" />
+            <p className="text-[#8c7b6b] max-w-2xl mx-auto text-lg">{h.conceptSubtitle}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { num: "01", title: h.concept1Title, text: h.concept1Text },
+              { num: "02", title: h.concept2Title, text: h.concept2Text },
+              { num: "03", title: h.concept3Title, text: h.concept3Text },
+              { num: "04", title: h.concept4Title, text: h.concept4Text },
+            ].map(({ num, title, text }) => (
+              <div key={num} className="border border-[#e8ddd0] p-8 hover:border-[#c9935a] transition-colors duration-300">
+                <p className="font-['Playfair_Display'] text-4xl text-[#e8ddd0] mb-4">{num}</p>
+                <h3 className="font-['Playfair_Display'] text-lg text-[#2c2416] mb-3">{title}</h3>
+                <p className="text-[#8c7b6b] text-sm leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── INTRO DOMAINE ── */}
       <section className="py-24 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
