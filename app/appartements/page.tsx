@@ -17,7 +17,7 @@ export default function AppartementsPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#2c2416]/80 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-14 text-white">
           <p className="text-[#c9935a] text-xs tracking-[0.3em] uppercase mb-3">{a.tag}</p>
-          <h1 className="font-['Playfair_Display'] text-5xl md:text-6xl font-light" style={{ whiteSpace: "pre-line" }}>
+          <h1 className="font-['Playfair_Display'] text-3xl md:text-5xl lg:text-6xl font-light" style={{ whiteSpace: "pre-line" }}>
             {a.title}
           </h1>
         </div>

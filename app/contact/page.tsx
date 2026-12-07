@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { MapPin, Phone, Mail, MessageCircle, Clock } from "lucide-react";
@@ -13,7 +13,7 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const body = encodeURIComponent(`${c.name}: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    const subject = encodeURIComponent(form.subject || "Contact – Domaine des Grottes");
+    const subject = encodeURIComponent(form.subject || "Contact â€“ Domaine des Grottes");
     window.location.href = `mailto:contact@domainedesgrottes.tn?subject=${subject}&body=${body}`;
     setSent(true);
   };
@@ -127,3 +127,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

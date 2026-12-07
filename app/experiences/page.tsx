@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Mountain, Bike, Bird, Flower2, Sunset, Waves, TreePine, Sun } from "lucide-react";
@@ -40,7 +40,7 @@ export default function ExperiencesPage() {
                 <div>
                   <h3 className="font-['Playfair_Display'] text-xl mb-2">{act.title}</h3>
                   <p className="text-[#8c7b6b] text-sm leading-relaxed mb-3">{act.desc}</p>
-                  <span className="text-xs text-[#c9935a] uppercase tracking-wide">⏱ {act.duration}</span>
+                  <span className="text-xs text-[#c9935a] uppercase tracking-wide">â± {act.duration}</span>
                 </div>
               </div>
             );
@@ -59,3 +59,4 @@ export default function ExperiencesPage() {
     </>
   );
 }
+

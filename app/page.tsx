@@ -43,7 +43,7 @@ export default function HomePage() {
           <p className="text-[#c9935a] text-xs tracking-[0.35em] uppercase mb-6 font-light drop-shadow">
             {h.heroTag}
           </p>
-          <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl font-light leading-tight mb-6 drop-shadow-lg">
+          <h1 className="font-['Playfair_Display'] text-4xl md:text-6xl lg:text-7xl font-light leading-tight mb-6 drop-shadow-lg">
             {h.heroTitle}<br />
             <em>{h.heroTitleItalic}</em>
           </h1>
@@ -121,7 +121,7 @@ export default function HomePage() {
             ["∞", h.stat4],
           ].map(([num, label]) => (
             <div key={label}>
-              <p className="font-['Playfair_Display'] text-5xl font-light mb-2">{num}</p>
+              <p className="font-['Playfair_Display'] text-4xl md:text-5xl font-light mb-2">{num}</p>
               <p className="text-white/70 text-sm tracking-wide">{label}</p>
             </div>
           ))}

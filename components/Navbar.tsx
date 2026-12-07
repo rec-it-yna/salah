@@ -37,10 +37,10 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
         {/* Logo */}
         <Link href="/" className="flex flex-col leading-tight">
-          <span className="text-white font-['Playfair_Display'] text-xl font-semibold tracking-wide">
+          <span className="text-white font-['Playfair_Display'] text-base md:text-xl font-semibold tracking-wide whitespace-nowrap">
             Domaine des Grottes
           </span>
-          <span className="text-[#c9935a] text-xs tracking-[0.2em] uppercase font-light">
+          <span className="text-[#c9935a] text-[10px] md:text-xs tracking-[0.2em] uppercase font-light">
             {t.nav.tagline}
           </span>
         </Link>
